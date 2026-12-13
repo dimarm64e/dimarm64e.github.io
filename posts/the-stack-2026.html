@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My 2026 local AI stack — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>My 2026 local AI stack: oMLX, Qwen4 and the art of owning your models</h1>
+    <div class="article-meta">
+      <span>2026-12-03</span>
+      <span class="tag">homelab</span>
+      <span class="tag">local-ai</span>
+      <span>~5 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>A year ago my inference bill was a rounding error I ignored. Today nearly all of my daily AI workloads run on hardware I own, and the marginal cost of intelligence is approximately electricity. Here's the full stack, layer by layer.</p>
+
+      <h2>Hardware</h2>
+      <ul>
+        <li><strong>Primary:</strong> one Apple Silicon desktop with enough unified memory to hold a 35B-class model resident, plus headroom for KV cache</li>
+        <li><strong>Secondary:</strong> a GPU box for GGUF experiments and anything needing CUDA-specific tooling</li>
+        <li><strong>Storage:</strong> fast NVMe, because the current crop of models punishes you for slow disk when offloading</li>
+      </ul>
+      <p>No cluster. No rack. The whole rig draws less than the space heater.</p>
+
+      <h2>Serving layer: oMLX</h2>
+      <p>On the Mac, <a href="omlx.html">oMLX runs as a managed Homebrew service</a> — continuous batching for concurrent clients, SSD-tiered KV caching for prefix-heavy agent workloads, and an OpenAI-compatible endpoint every tool can point at. It's boring infrastructure now, which is the highest compliment I can pay it. One endpoint, many clients: coding agents, scripts, chat UIs, all share the same warm cache.</p>
+
+      <h2>Models</h2>
+      <p>Three tiers, each with a job:</p>
+      <ul>
+        <li><strong>Daily driver — Qwen4-35B-A3B.</strong> The OMLX/MLX checkpoints dropped straight into my server on release day. 3.8B active parameters means it's fast; 1M context means whole repositories fit; multimodal means screenshots go in. It handles coding assistance, summarization, and long-document work without complaint.</li>
+        <li><strong>Speed tier — small MoEs and quantized mid-size models.</strong> For autocomplete-style tasks and anything latency-sensitive where quality-per-watt beats quality-per-token.</li>
+        <li><strong>Creative tier — community fine-tunes.</strong> TheDrummer's Cydonia, Orion, and Artemis for narrative work — covered in <a href="ai-gooning-stories.html">the gooning-with-a-local-LLM post</a>. Different workload, different fine-tune; no single model does everything well.</li>
+      </ul>
+
+      <h2>Agent layer: Pi</h2>
+      <p>On top of the endpoint sits <a href="pi.html">Pi</a>, pointed at the local server for exploratory work and at cloud models when I want frontier capability. The split matters: local models for volume work (drafting, refactoring, bulk analysis), cloud for the occasional hard problem. The harness's extension model means switching providers is a config line, not a migration.</p>
+
+      <h2>The economics</h2>
+      <p>The stack paid for itself in roughly four months against what I used to spend on API credits — and that's before counting the privacy dividend. Nothing I run through this rig leaves the house: no prompts in a retention queue, no conversations in a moderation pipeline, no usage policy between me and the weights.</p>
+      <p>The macOS side of the story — <a href="macos-27-golden-gate.html">Golden Gate's Apple-silicon-only stance</a> — actually helps: when the OS itself assumes you're on unified-memory hardware, the tooling ecosystem follows. Every inference framework now treats Apple Silicon as a first-class target.</p>
+
+      <hr>
+
+      <p>The 2026 stack in one sentence: <em>oMLX serves, Qwen4 thinks, fine-tunes dream, Pi drives.</em> Renting intelligence was never the plan; it just took this good of local hardware to make owning it obvious.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

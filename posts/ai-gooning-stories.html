@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gooning with a local LLM — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>Gooning with a local LLM: long-form AI stories on your own hardware</h1>
+    <div class="article-meta">
+      <span>2026-12-07</span>
+      <span class="tag">local-ai</span>
+      <span class="tag">culture</span>
+      <span>~7 min read</span>
+      <span class="tag">18+</span>
+    </div>
+
+    <div class="article-body">
+      <p><em>Content note: this post discusses immersive adult-oriented AI roleplay. It contains no explicit material — the focus is the self-hosting stack and craft. Reader discretion.</em></p>
+
+      <p>"Gooning" has migrated from its original niche context into a broader habit: long, immersive sessions of sustained escalation, usually with a screen. What surprised me is how much of that audience has quietly migrated from subscription chatbots to <strong>self-hosted models</strong> — because the two things gooning sessions demand are exactly the two things cloud chatbots are bad at: <em>unfiltered long-form generation</em> and <em>privacy</em>.</p>
+
+      <h2>Why self-hosted for this use case</h2>
+      <p>An immersive story session is a marathon: hours of context, dozens of scene changes, character sheets, lore documents, escalating detail. Cloud providers handle that with context limits, refusal drift, content filters that fire on the wrong turns, and usage policies you don't control. A self-hosted model has no usage policy except the one its fine-tune embeds — and nothing you generate leaves your machine. No logs. No moderation queue. No 4am deplatforming.</p>
+      <p>That privacy argument alone is why the local scene around this use case has grown so fast. People want the experience without handing their most private sessions to a data center.</p>
+
+      <h2>The models: TheDrummer's lineup</h2>
+      <p>The community consensus for immersive fiction on local hardware keeps converging on fine-tunes from <a href="https://huggingface.co/TheDrummer">TheDrummer</a>, whose model cards describe the work as "geared towards creativity, usability, and" — the missing word everyone fills in is "lack of refusals." The three that dominate conversations:</p>
+      <ul>
+        <li><strong>Cydonia-24B-v4.3</strong> — the household name. A Mistral Small 3.2-based fine-tune with 415k+ downloads on Hugging Face, widely cited as one of the best narrative partners you can run at 24B. Reviewers consistently praise its prose quality and scene management; it's the default recommendation for "I want long lore-heavy RP that doesn't collapse."</li>
+        <li><strong>Orion-26B-A4B-v1.1</strong> — a 26B mixture-of-experts with only ~4B active parameters, which means it runs fast on mid-range hardware while keeping creative depth. The speed/quality trade makes it good for sessions where responsiveness matters.</li>
+        <li><strong>Artemis-31B-v1.2</strong> — the dense 31B option for people with the VRAM to spare. Heavier, but the step up in prose texture is noticeable in long sessions.</li>
+      </ul>
+      <p>All three ship GGUF quantizations, so a single 24GB GPU runs Cydonia happily, and a Mac with unified memory runs any of them through MLX. The rest of TheDrummer's catalog — Rocinante, Skyfall, Magidonia, Anubis — is the same family tree for when you want to rotate flavors.</p>
+
+      <h2>The stack</h2>
+      <p>A typical setup looks like:</p>
+      <ul>
+        <li><strong>Frontend:</strong> SillyTavern (the de facto standard for character-card-driven RP) or a plain OpenAI-compatible UI</li>
+        <li><strong>Server:</strong> llama.cpp or KoboldCpp on GPU, or oMLX on Apple Silicon — I covered oMLX in an earlier post and its tiered KV cache matters here, because story sessions are prefix-heavy</li>
+        <li><strong>Model:</strong> Cydonia 4.3 at Q5/Q6 quantization as the baseline; Orion when you want speed</li>
+        <li><strong>Craft:</strong> character cards, world lore books, and summary-rotation to keep context bounded — long-form storytelling locally fails mostly through context management, not model quality</li>
+      </ul>
+
+      <h2>The craft part nobody talks about</h2>
+      <p>The people who do this well treat it like writing, not prompting. They maintain lore bibles. They summarize sessions nightly and fold the summary back into context. They pick models per scene type — fast model for dialogue-heavy beats, heavier model for the slow atmospheric ones. The failure mode isn't the model refusing; it's the model drifting after 50k tokens because you didn't manage context. Local models reward operators. Cloud chatbots let you be lazy. That trade — effort for control — is the whole appeal.</p>
+
+      <hr>
+
+      <p>The broader point, beyond any one use case: this is what self-hosted AI looks like when it's honest about what people actually want it for. Not benchmarks. Not copilots. Long, private, immersive fiction that belongs to nobody but you. The hardware is cheap enough now, the fine-tunes are good enough now, and the privacy argument doesn't get weaker with age.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

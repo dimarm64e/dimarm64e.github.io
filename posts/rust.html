@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rust ate the infrastructure — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>Rust ate the infrastructure, one commit at a time</h1>
+    <div class="article-meta">
+      <span>2026-12-17</span>
+      <span class="tag">dev-tools</span>
+      <span>~6 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>Five years ago, "Rust in the Linux kernel" was a controversy. In 2026 it's a <a href="https://github.com/rust-lang/goals/blob/main/src/2026/roadmap-rust-for-linux.md">published roadmap</a> whose stated goal is to build Linux kernel releases using stable Rust — no feature gates — across all the targets Linux supports, with a 2026–2027 timespan. Greg Kroah-Hartman and Alice Ryhl presented it at Linux Plumbers Conference this October, and the framing has shifted from "if" to "how fast." The maintainers' summit consensus was already in: the Rust experiment is a success.</p>
+
+      <h2>systemd goes Rust</h2>
+      <p>The bigger news of November: <strong>systemd 263-rc1</strong> shipped on November 27 with the infrastructure for incorporating Rust into future systemd releases — the init system of essentially every major distro entering its Rust era, alongside new Linux security tooling. (The same release also dropped an experimental <code>systemd-ptybrokerd</code> — a pseudo-terminal broker that keeps container console sessions alive across disconnects, <code>tmux</code>-style but as system infrastructure. Small thing, big quality-of-life.)</p>
+      <p>The drivers are concrete: memory-safety mandates from governments, CVE pressure on C codebases, and the simple fact that Rust catches classes of bugs at compile time that C ships as zero-days.</p>
+
+      <h2>What's actually being rewritten</h2>
+      <p>The 2026 picture of Rust in systems programming:</p>
+      <ul>
+        <li><strong>Linux kernel</strong> — Rust drivers proliferating; roadmap aimed at stable-Rust releases for 2026–2027</li>
+        <li><strong>eBPF</strong> — Rust as a first-class way to run programs inside the kernel</li>
+        <li><strong>Userspace daemons</strong> — systemd leading the charge, with everything else following</li>
+        <li><strong>Embedded</strong> — no GC, deterministic memory, tiny footprints</li>
+      </ul>
+
+      <h2>The honest caveats</h2>
+      <p>JetBrains published a "reality check" on rewrites in Rust this August, and it's the right tone: some rewrites deliver real performance wins, some fail, and some produce code that's merely Rust-flavored C. The language doesn't magically fix bad architecture — but the failure rate is now dramatically lower than the C alternative, because the compiler argues with you before your users do.</p>
+
+      <h2>Why I care</h2>
+      <p>For people running local infrastructure — homelabs, self-hosted services, inference servers — memory safety isn't an abstract virtue. It's the difference between a CVE and a non-event. Every daemon in my stack that's moving to Rust is a smaller attack surface I don't have to patch at 3am.</p>
+
+      <hr>
+
+      <p>Rust didn't win by being trendy. It won by being boring: correct by default, adopted incrementally, embedded in the pieces of the stack nobody looks at. The kernel isn't going to be rewritten in a year. It's going to be Rust-y bit by bit until one day someone realizes the C is the exception. That day is closer than the headlines admit.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

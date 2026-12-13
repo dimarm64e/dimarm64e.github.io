@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum error correction gets real — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>Quantum error correction stopped being a lab trick in 2026</h1>
+    <div class="article-meta">
+      <span>2026-12-15</span>
+      <span class="tag">quantum</span>
+      <span>~5 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>Quantum computing spent three decades in the "more qubits, more errors" trap. 2026 is the year the trap closed — not because qubits got perfect, but because error correction got <em>sustained</em>. Here's what actually happened.</p>
+
+      <h2>The record: 99.9995%, and the scaling behind it</h2>
+      <p>On October 19, Quantinuum announced that its <strong>Helios</strong> trapped-ion system hit a world-record logical fidelity of <strong>99.9995%</strong> — five errors per million operations — using a color code inside its QCCD error-correction architecture. That's 10x lower than their own September Helix demonstration on the same commercial hardware, and more than 100x lower than Google's published distance-7 superconducting result (~1.43 × 10⁻³ per cycle).</p>
+      <p>The number alone would be a press release. The scaling is the substance: at code distances 3, 5, and 7, each step cut remaining logical <em>memory</em> errors by an average factor of <strong>12</strong> (and gate errors by ~9). That's exponential suppression behavior, not a single lucky configuration. The Helix result used 10 physical qubits per logical qubit; the color code ran up to 37 — and still produced lower logical error rates. Helios now sits inside the performance range Quantinuum targets for <strong>Apollo</strong>, its planned universal fault-tolerant system due by 2029.</p>
+      <p>The honest caveat, which even Quantinuum's coverage respects: this is logical <em>memory</em> fidelity under active syndrome extraction. Full universal computation with magic-state injection at this fidelity is not claimed yet.</p>
+
+      <h2>Neutral atoms join the party</h2>
+      <p>Also in June, <strong>Atom Computing</strong> completed a toric-code error-correction demonstration on its neutral-atom system — the first sustained, multi-round QEC on that architecture, joining Google's superconducting platform in demonstrating continuous logical memory. The engineering detail worth noting: neutral atoms <em>eject</em> — residual gas collisions can knock atoms out of the optical tweezer grid mid-computation, so their stack runs a four-part mid-circuit loop that detects lost qubits, replaces grid spots, and refills the atom reservoir without decohering neighbors. They ran 90 successive stabilizer rounds, showed sub-threshold scaling (distance-6 beat distance-4 over the first ten cycles), then held error rates near threshold via continuous atom reloading.</p>
+      <p>Multiple hardware platforms, multiple codes — color, toric, surface — same conclusion: error correction works when it's run continuously, not just in snapshot experiments.</p>
+      <h2>The cost, honestly</h2>
+      <p>Under current surface-code estimates, one logical qubit costs roughly <strong>1,000 physical qubits</strong>. Breaking RSA-2048 would need orders of magnitude beyond that — so no, your encryption is not imminent doom. The overhead is the whole story of the next five years: every fidelity improvement compounds into fewer physical qubits per logical one, and every platform is racing down that cost curve.</p>
+      <p>The independent validation matters: Sandia's Robin Blume-Kohout called it "real, serious performance gains... a logical qubit nearly 100x better than its component physical qubits," noting a scaled version could reach fault-tolerant reliability at "less than a million physical qubits" — retiring one of the field's central technical risks.</p>
+      <p>Alice &amp; Bob's roadmap is the clearest articulation of the ladder: Helium (prototype logical qubit) in 2026, Beryllium (6 logical qubits) by 2028 — modular architecture, error correction on real hardware as the gate between rungs.</p>
+
+      <h2>Why a nerd should care</h2>
+      <ul>
+        <li><strong>Fault tolerance is the gate</strong> — below-threshold results and logical-fidelity records mean the field crossed from "physics" to "engineering"</li>
+        <li><strong>Codes are diversifying</strong> — color codes, toric codes, surface codes all showing sustain-ability; no single vendor lock-in on the correction layer</li>
+        <li><strong>The timeline stretched, not stopped</strong> — useful quantum computing is a cost problem now, and cost problems have solutions</li>
+      </ul>
+
+      <hr>
+
+      <p>The 2026 takeaway: quantum computing's bottleneck moved. It's no longer "can we correct errors?" — it's "can we do it with fewer than a thousand qubits per logical one?" That's an engineering question, and engineering questions have historically gotten answered. The qubits are noisy. The logic isn't.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

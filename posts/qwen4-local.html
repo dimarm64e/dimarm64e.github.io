@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen4 technical deep-dive — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>Qwen4: frontier-class intelligence at 3.8B active parameters</h1>
+    <div class="article-meta">
+      <span>2026-12-11</span>
+      <span class="tag">local-ai</span>
+      <span class="tag">models</span>
+      <span>~7 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>On December 4, Alibaba's Qwen team released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>: a natively multimodal mixture-of-experts model under Apache-2.0, with ~35B main parameters, only ~3.8B active per token, a 1M-token context window, and text/image/video input. It's the first open-weight Qwen4 checkpoint, and it may be the most important local-AI release of the year.</p>
+
+      <h2>The architecture, briefly</h2>
+      <p>Qwen4 is built on a hybrid attention design previewed in Qwen3.8-Flash-Next. The text decoder repeats a four-layer pattern ten times:</p>
+      <ul>
+        <li><strong>Three Gated DeltaNet layers</strong> — linear attention that updates a fixed-size memory as it reads tokens. Cheap, fast, scales to huge contexts.</li>
+        <li><strong>One Qwen Sparse Attention (QSA) layer</strong> — a small indexer groups tokens in batches of four and averages their keys; each query picks up to 512 groups (up to ~2,048 selected tokens) and attends to those individual tokens precisely.</li>
+      </ul>
+      <p>So most of the sequence is handled with constant-memory linear attention, and the expensive exact attention fires rarely, on a curated subset. That's how a model this size carries a native 1M-token window.</p>
+      <p>Information flow between layers is also unusual: each token carries four copies of its 2,048-dimensional embedding as parallel residual streams, gated and mixed before each attention/MoE block, with the eight selected experts (plus one shared expert) writing scaled copies back into each stream.</p>
+
+      <h2>The elephant in the layer: 20.5B of embeddings</h2>
+      <p>The second decoder layer holds a <strong>Per-Layer Embedding (PLE) table</strong> of ~20.5B parameters — the biggest single piece of the model. Each token reads just 16 rows: eight lookups covering the last two tokens, eight covering the last three, joined, gated into the residual streams, and mixed with a short convolution. Total parameters land around 56B, but the active compute per token stays tiny.</p>
+      <p>This is also the trick that makes Qwen4 runnable on modest hardware: because those 20B parameters are lookup-table rows, they can be <strong>offloaded to an SSD or RAM</strong> instead of VRAM. That's why the headline "Qwen4 runs on an RTX 5090" is technically true — though as reviewers have been careful to point out, the speed numbers come with fine print about which layers live where.</p>
+
+      <h2>Multimodal by default</h2>
+      <p>A vision transformer encodes images as 16×16 patches (merged 2×2 into single visual tokens) and video by sampling 2 frames per second and pairing consecutive frames. Text, image, and video all go in; text comes out. Vision-language capability at this size class is unusual — most competitors keep it proprietary or reserve it for 100B+ models.</p>
+
+      <h2>Running it</h2>
+      <p>Day-0 support shipped across transformers, llama.cpp, vLLM, SGLang, MLX, and inference providers — plus official BF16, FP8, OMLX and GGUF quantized checkpoints. There's a <strong>Multi-Token Prediction (MTP) drafter</strong> for GGUF and OMLX that accelerates decoding, and four adjustable reasoning effort levels:</p>
+      <pre><code>reasoning_effort: "xhigh" | "high" | "low" | "off"  # defaults to "high"</code></pre>
+      <p>On a 24GB GPU, a Q4/Q5 GGUF with PLE offload to RAM runs comfortably. On Apple Silicon, the OMLX checkpoints drop straight into oMLX or LM Studio. Benchmarks place it near — sometimes above — the much larger Qwen3.8-Flash-Next on community eval suites.</p>
+
+      <h2>Why it matters</h2>
+      <p>The pattern here is clear: sparse attention + massive embedding tables + MoE means "frontier-ish" quality with "mid-range hardware" cost curves. Qwen4 is the strongest argument yet that the next 12 months of local AI will be won by architecture, not by who owns the most GPUs. Apache-2.0, 1M context, multimodal, and it fits on a card most people already own. What's not to like?</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

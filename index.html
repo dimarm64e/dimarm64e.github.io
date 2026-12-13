@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/var/log/blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo" id="logo">nullpointer.dev</div>
+
+  </header>
+
+  <section class="hero">
+    <h1>I write about code,<br>systems &amp; the space between.<span class="cursor">&nbsp;</span></h1>
+    <p>Notes from the terminal. Low noise, high signal. No tracking, no fluff — just ideas rendered in monospace.</p>
+  </section>
+
+  <main class="posts">
+    <div class="section-label">// latest_transmissions</div>
+
+    <a class="post" href="posts/risc-v.html">
+      <div class="post-meta">
+        <span>2026-12-19</span>
+        <span class="tag">hardware</span>
+      </div>
+      <h2>RISC-V quietly won, and nobody noticed</h2>
+      <p>A billion cores a year inside Nvidia GPUs, RVA23 as the new standard, and a RISC-V mainboard for the Framework 13. The ISA war is over and the winner is boring.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/rust.html">
+      <div class="post-meta">
+        <span>2026-12-17</span>
+        <span class="tag">dev-tools</span>
+      </div>
+      <h2>Rust ate the infrastructure, one commit at a time</h2>
+      <p>The kernel roadmap targets stable-Rust builds, systemd 263 is taking Rust seriously, and eBPF is going Rust-first. The language stopped being a hobby.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/quantum.html">
+      <div class="post-meta">
+        <span>2026-12-15</span>
+        <span class="tag">quantum</span>
+      </div>
+      <h2>Quantum error correction stopped being a lab trick</h2>
+      <p>Quantinuum's Helios hit 99.9995% logical fidelity. Atom Computing sustained multi-round correction on neutral atoms. The bottleneck moved — and that's good news.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/framework.html">
+      <div class="post-meta">
+        <span>2026-12-13</span>
+        <span class="tag">hardware</span>
+      </div>
+      <h2>The Framework Laptop 13 Pro: the modular laptop grew up</h2>
+      <p>LPCAMM2 memory, 20-hour battery, premium build — modularity stopped being a compromise. Plus the uncomfortable truth about why nobody buys repairable laptops.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/qwen4-local.html">
+      <div class="post-meta">
+        <span>2026-12-11</span>
+        <span class="tag">local-ai</span>
+      </div>
+      <h2>Qwen4: frontier-class intelligence at 3.8B active parameters</h2>
+      <p>Hybrid linear attention, 20.5B of n-gram embedding tables, and a 1M-token context window — all under Apache-2.0. What Qwen4-35B-A3B means for people running models at home.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/ai-gooning-stories.html">
+      <div class="post-meta">
+        <span>2026-12-07</span>
+        <span class="tag">local-ai</span>
+        <span class="tag">culture</span>
+      </div>
+      <h2>Gooning with a local LLM: long-form AI stories on your own hardware</h2>
+      <p>Why some people are trading subscription chatbots for self-hosted models like TheDrummer's Cydonia, Orion and Artemis — and what the stack actually looks like.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/the-stack-2026.html">
+      <div class="post-meta">
+        <span>2026-12-03</span>
+        <span class="tag">homelab</span>
+        <span class="tag">local-ai</span>
+      </div>
+      <h2>My 2026 local AI stack: oMLX, Qwen4 and the art of owning your models</h2>
+      <p>A complete tour of the hardware, servers and fine-tunes that make up my personal inference rig — and why I stopped renting intelligence.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/qwen4.html">
+      <div class="post-meta">
+        <span>2026-11-28</span>
+        <span class="tag">models</span>
+      </div>
+      <h2>Notes on the open-weight model economy</h2>
+      <p>Apache-2.0 releases are shipping faster than anyone can benchmark them. Some thoughts on where open weights are headed in 2027.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/macos-27-golden-gate.html">
+      <div class="post-meta">
+        <span>2026-11-20</span>
+        <span class="tag">macos</span>
+      </div>
+      <h2>macOS 27 Golden Gate: Apple silicon-only, and finally at peace with it</h2>
+      <p>First months with the last Rosetta 2 release. What's good, what's reverting Tahoe's mistakes, and why Siri AI is the part that actually matters.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/omlx.html">
+      <div class="post-meta">
+        <span>2026-11-12</span>
+        <span class="tag">local-ai</span>
+        <span class="tag">macos</span>
+      </div>
+      <h2>oMLX: your Mac is a $300/month LLM server whether you like it or not</h2>
+      <p>Continuous batching, SSD-backed KV caching, and a menu bar app that makes local inference feel native. A hands-on review.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/pi.html">
+      <div class="post-meta">
+        <span>2026-10-30</span>
+        <span class="tag">dev-tools</span>
+      </div>
+      <h2>Pi: the agent harness that defers, on purpose</h2>
+      <p>Earendil's Pi 1.0 ships primitives instead of features — no built-in MCP, no plan mode, no sub-agents. That's the point. Why minimalism wins in agent tooling.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+
+    <a class="post" href="posts/iems.html">
+      <div class="post-meta">
+        <span>2026-10-18</span>
+        <span class="tag">audio</span>
+      </div>
+      <h2>The IEM rabbit hole: a 2026 field report from the trenches</h2>
+      <p>From a $28 Tanchjim Bunny to the Andromeda 10 — what CanJam taught me about diminishing returns, driver count, and why my favorite pair isn't the most expensive.</p>
+      <span class="read-more">→ read transmission</span>
+    </a>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="easter-egg.js"></script>
+</body>
+</html>

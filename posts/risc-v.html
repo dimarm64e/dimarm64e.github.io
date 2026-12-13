@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RISC-V quietly wins — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>RISC-V quietly won, and nobody noticed</h1>
+    <div class="article-meta">
+      <span>2026-12-19</span>
+      <span class="tag">hardware</span>
+      <span>~5 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>The funniest thing about RISC-V in 2026 is that it won so thoroughly that the headlines stopped being news. Nobody announced a victory. It just... happened, quietly, in silicon, everywhere.</p>
+
+      <h2>A billion cores you've never heard of</h2>
+      <p>The stat that should end every "is RISC-V serious?" argument: per Semiwiki's reporting, <strong>Nvidia ships about a billion RISC-V cores per year</strong> — roughly 10 to 40 per chip, managing power, security, and the GPU itself. You bought them. They're inside your graphics card. You just didn't know, because they're the part of the GPU that never shows up in a benchmark.</p>
+      <p>This is the shape of RISC-V adoption in 2026: not a flashy laptop takeover, but an ubiquitous presence in the management planes of everything — microcontrollers, SSD controllers, GPU co-processors, embedded systems. The open ISA anyone can build on without a license fee became the default choice for "small core that needs to exist anyway."</p>
+
+      <h2>The standards finally matured</h2>
+      <p>At <a href="https://www.servethehome.com/update-on-risc-v-standards-and-adoption-at-hot-chips-2026/">Hot Chips 2026</a>, SiFive's standards update confirmed the field's shift: four base ISAs are ratified (RV32I, RV64I, RV32E, RV64E), a CHERI variant adding hardware capabilities is in development, and — the headline — <strong>the first RVA23 silicon is shipping</strong>, with the ecosystem's push into server processors built on it. RVA23 profiles set the mandatory extension combination for a vertical, which finally gives distros, toolchains, and runtime vendors one coherent target instead of a compatibility zoo.</p>
+      <p>The technical details worth nerding out over:</p>
+      <ul>
+        <li><strong>Vector-length agnostic code</strong> — one RVV binary runs correctly across datapaths from 32-bit embedded parts up to 2048-bit AI accelerators, no recompilation</li>
+        <li><strong>Matrix extensions in flight</strong> — AME, IME and VME approaches (plus a fast-track vector-based option) so vendors can pick the datapath that fits</li>
+        <li><strong>Confidential compute</strong> — supervisor domains with page-based isolation mirrored by the IOMMU, plus scalar/vector crypto and control-flow integrity in the ISA itself</li>
+        <li><strong>Open cores so small</strong> — implementations exist that fit in 125 FPGA LUTs</li>
+      </ul>
+
+      <h2>And yes, there are real laptops now</h2>
+      <p>The milestone people keep missing: <strong>DeepComputing's DC-ROMA RISC-V Mainboard III</strong> — an official RISC-V mainboard for the Framework Laptop 13, shipped in May 2026. An open-ISA laptop you can buy, open, and swap parts in. It's not a gaming rig; it's a statement that RISC-V reached "personally computable."</p>
+      <p>Meanwhile NextSilicon is pushing RISC-V server CPUs at data-center workloads, and China is expanding RISC-V use as an explicit strategy — which tells you both where the geopolitical weight of an open ISA sits, and why the "everyone knows it but no one knows what it's for" take on semiwiki is half right. It's for <em>everything</em>, just not the part you were looking at.</p>
+
+      <h2>Why this matters to you</h2>
+      <ul>
+        <li><strong>No license fees</strong> means RISC-V cores proliferate where x86/ARM licensing would kill them</li>
+        <li><strong>RVA23</strong> means software finally has a stable floor to stand on</li>
+        <li><strong>Open ISA</strong> means anyone can audit it — a real security property, not a marketing one</li>
+      </ul>
+
+      <hr>
+
+      <p>TheISA wars are over and the winner is boring: an open instruction set embedded in a billion devices a year, standardizing quietly, while everyone argues about who "won" AI. RISC-V didn't want your attention. It has your SSD controller.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

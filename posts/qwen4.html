@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes on the open-weight model economy — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>Notes on the open-weight model economy</h1>
+    <div class="article-meta">
+      <span>2026-11-28</span>
+      <span class="tag">models</span>
+      <span class="tag">essay</span>
+      <span>~4 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>Qwen4-Max landed in November, Qwen4-35B-A3B followed in December, and somewhere in between a community fine-tune ships a new narrative model every week. The open-weight release cadence now outpaces the benchmarking cadence, which produces a strange economy: models are declared winners before anyone has run them on hardware that resembles yours.</p>
+
+      <h2>Benchmarks are the new currency, and it's debased</h2>
+      <p>Every release week produces the same genre of post: "X beats Y on MMLU." Useful? Barely. The interesting differences between modern models — context handling, refusal behavior, quantization robustness, how the KV cache degrades under prefix churn — are invisible to eval suites and decisive in practice.</p>
+      <p>The people who actually know whether a model is good are the ones running it: roleplayers measuring drift at 50k tokens, devs measuring tool-call reliability over a hundred agent turns, homelabbers measuring tokens per watt. Their informal evaluations are better signal than any leaderboard, and the ecosystem's real discovery mechanism.</p>
+
+      <h2>Fine-tunes are eating the middle of the market</h2>
+      <p>The base-model layer is consolidating — a handful of labs shipping strong open checkpoints. But the value is migrating down-stack to community fine-tunes: creative writers' models, domain specialists, quantization recipes, merge lineages. A 24B narrative fine-tune tuned by one person with a Patreon and a dataset can be more useful to its audience than a frontier lab's general-purpose release.</p>
+      <p>That's a healthy shape for an ecosystem: labs compete on frontier capability, communities compete on fit-for-purpose. Nobody waits for permission in either layer.</p>
+
+      <h2>What I think happens next</h2>
+      <ul>
+        <li><strong>Architecture over scale.</strong> Sparse attention, linear layers, and huge embedding tables mean capability stops tracking parameter count. "Fits on your card" stops being a compromise.</li>
+        <li><strong>Inference becomes plumbing.</strong> Serving engines with batching and cache tiering turn into boring infrastructure — you install one, point clients at it, forget about it.</li>
+        <li><strong>Privacy becomes a feature, not a stance.</strong> As people notice what they've fed to cloud chatbots, self-hosting shifts from hobbyist behavior to default for sensitive workloads.</li>
+      </ul>
+      <p>The throughline for 2027: owning your intelligence stops being weird. The models are good enough, the hardware is cheap enough, and the only remaining barrier is that nobody has written the <code>brew install</code> for it yet. Someone will.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oMLX review — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>oMLX: your Mac is a $300/month LLM server whether you like it or not</h1>
+    <div class="article-meta">
+      <span>2026-11-12</span>
+      <span class="tag">local-ai</span>
+      <span class="tag">macos</span>
+      <span>~5 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>You bought a Mac Studio with 256GB of unified memory. It sits idle 90% of the day. Meanwhile you pay a frontier lab per-token to think for you. <a href="https://omlx.ai/">oMLX</a> is the answer to that cognitive dissonance: a macOS-native MLX inference server that turns your Mac into a real, multi-user LLM endpoint — managed entirely from the menu bar.</p>
+
+      <h2>What it actually is</h2>
+      <p>oMLX (<a href="https://github.com/jundot/omlx">jundot/omlx</a>, Apache-2.0) is an inference server built on Apple's MLX framework with two headline features:</p>
+      <ul>
+        <li><strong>Continuous batching</strong> — it uses mlx-lm's BatchGenerator to process multiple requests in parallel, with confirmed throughput gains up to ~4x versus naive serving. One model, many concurrent clients.</li>
+        <li><strong>Tiered KV caching with SSD backing</strong> — hot KV cache in RAM, cold cache spilled to SSD. Long conversations and repeated prefixes survive model churn instead of starting from zero every time.</li>
+      </ul>
+      <p>It serves text LLMs, vision models, OCR models, embeddings, and rerankers — discovered automatically from subdirectories of your model dir. Any OpenAI-compatible client points at <code>http://localhost:8000/v1</code> and it just works.</p>
+
+      <h2>The menu bar thing is not a gimmick</h2>
+      <p>This is the part that won me over. There's a macOS menu bar app for starting/stopping the server, watching live token throughput, and managing model lifecycle. There's a full admin dashboard at <code>/admin</code> — monitoring, chat UI, per-model settings — and all CDN dependencies are vendored so it runs fully offline. For a homelab service, that's the right call.</p>
+      <p>Install via Homebrew and it runs as a managed service:</p>
+      <pre><code>brew install omlx
+omlx start          # delegates to brew services
+omlx serve --model-dir ~/models   # foreground, settings persist to ~/.omlx/settings.json</code></pre>
+      <p>Logs go to <code>~/.omlx/logs/server.log</code>. It feels like a native Mac citizen, not a Python script wearing a trench coat.</p>
+
+      <h2>Skeptic's corner: benchmarks</h2>
+      <p>There's a live benchmark comparison at omlx.ai/benchmarks, and honest reviewers have noted the picture is nuanced — one Mac Studio head-to-head against mlx-lm found the KV cache advantage depends heavily on your workload's prefix reuse. If you hammer single-shot prompts, the SSD cache buys you little. If you run agents with long, repeated system prompts — which is exactly how I use it — it's decisive.</p>
+      <p>There's also an experimental multi-Mac mode: you can split one model across unequal-memory Macs using MLX pipeline ranks over Ring topology. Two old Mac minis acting as one inference node is the kind of thing homelabs are made of.</p>
+
+      <h2>Verdict</h2>
+      <p>oMLX is the closest thing to "it just runs" for local inference on Apple Silicon. Claude Code, coding agents, and anything OpenAI-compatible can point at it and get responses in seconds instead of minutes of waiting on a cloud queue. For a Mac that's already in your rack, that's free intelligence. Highly recommended.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

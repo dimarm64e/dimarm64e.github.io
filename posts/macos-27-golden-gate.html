@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS 27 Golden Gate — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>macOS 27 Golden Gate: Apple silicon-only, and finally at peace with it</h1>
+    <div class="article-meta">
+      <span>2026-11-20</span>
+      <span class="tag">macos</span>
+      <span>~5 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p><a href="https://www.apple.com/os/macos/">macOS 27 Golden Gate</a> shipped on September 14 — announced at WWDC on June 8, tagged "More personal. More refined." — and it's the twenty-third major macOS release and the <strong>first to run exclusively on Apple silicon</strong>. Intel Macs are done. The curtain call has happened. Two months in, here's what the release actually feels like.</p>
+
+      <h2>The Rosetta sunset is the real news</h2>
+      <p>Golden Gate is the <strong>last version with full Rosetta 2 functionality</strong>. Apple confirmed this back at WWDC 2025 when it outlined the end of the Mac transition; macOS 28 will be the first release with no Intel translation layer at all. If you still have one x86-only tool in your workflow, now is the moment to find a native replacement — not next year.</p>
+      <p>For everyone else the upgrade is boring in the best way: ARM64-only installs, faster updates, and no more dual-architecture decision-making in CI or dotfiles.</p>
+
+      <h2>A release built on user feedback</h2>
+      <p>Apple explicitly framed Golden Gate as refining Tahoe rather than reinventing it, and you can feel it. Several of the changes are direct reversals of Tahoe decisions people hated:</p>
+      <ul>
+        <li>Window border shapes are consistent across apps again</li>
+        <li>The traffic-light window buttons got an Aqua-inspired Liquid Glass redesign — closer to pre-Yosemite than Tahoe's interpretation</li>
+        <li>The mouseover cursor is back to the glove icon (redesigned, but back)</li>
+        <li>Pull-to-refresh arrived in Safari, Mail, News, Podcasts, and Calendar</li>
+        <li>iPhone Mirroring supports window resizing</li>
+        <li>Screen recording now captures system audio — a decade late, welcome</li>
+        <li>Notes and Freeform gained more Markup drawing tools</li>
+      </ul>
+      <p>The animation language also converged with iOS/iPadOS: buttons animate like their iPad cousins, top bars mirror iPadOS menu bars, Control Center closes consistently. It's less of a statement release and more of Apple admitting Tahoe shipped half-baked.</p>
+
+      <h2>Siri AI is the part that matters</h2>
+      <p>The headline feature is the new Siri AI: it can <strong>take action on what's onscreen</strong> and — with the 27.2 update in October — recall earlier context, so conversations with it actually persist. "Describe an event, add to Calendar" works. On-screen awareness plus cross-app action is the first time Siri has been plausible rather than a novelty.</p>
+      <p>Whether you trust that with your calendar is your call, but the architecture — Apple Intelligence running locally where it can — is the interesting part for people who care about where inference happens.</p>
+
+      <h2>Dev notes</h2>
+      <p>Under the hood there's a quieter story for developers: bordered menu and picker buttons now support better label customization and no longer use NSPopUpButton internally, AsyncImage improvements, ultrawide display support, and improved iCloud sharing. The current point release is 27.2.1 (November 9).</p>
+
+      <h2>Verdict</h2>
+      <p>Golden Gate is the release Apple should have done three years ago: polish what exists, sunset Intel gracefully, and make Siri finally useful. If you're on Apple silicon, upgrade. If you're not, start shopping.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>

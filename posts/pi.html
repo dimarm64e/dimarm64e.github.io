@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi: the agent harness that defers — nullpointer.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">nullpointer.dev</div>
+
+  </header>
+
+  <a class="back-link" href="../index.html">&lt;-- cd ..</a>
+
+  <main class="article">
+    <h1>Pi: the agent harness that defers, on purpose</h1>
+    <div class="article-meta">
+      <span>2026-10-30</span>
+      <span class="tag">dev-tools</span>
+      <span>~5 min read</span>
+    </div>
+
+    <div class="article-body">
+      <p>Every coding agent ships a philosophy. Claude Code ships opinions. Cursor ships a UI. And then there's <a href="https://pi.dev/">Pi</a> — Earendil's agent harness that hit <a href="https://earendil.com/posts/pi-1-0/">1.0</a> this October with a deliberately strange selling point: <em>it ships primitives instead of features.</em></p>
+
+      <h2>The minimalist's counterargument</h2>
+      <p>Pi has no built-in MCP client story, no plan mode, no sub-agent orchestration, no built-in todo system. All of those are things you can build — and Earendil's position is that you should build them <em>yourself</em>, because your workflow is not the median workflow.</p>
+      <blockquote>Adapt Pi to your workflows, not the other way around.</blockquote>
+      <p>That's the tagline, and after a month of daily use it holds up. The harness gives you a unified LLM API, an agent loop, a TUI, and extension points. Everything else — skills, prompt templates, custom tools, themes — is an opt-in file you write, not a feature you configure.</p>
+
+      <h2>Extensions instead of settings</h2>
+      <p>The mental model shift is worth internalizing. In most harnesses, customizing behavior means digging through config. In Pi, customization means writing an extension: a small TypeScript module that can add tools, intercept events, change how the loop behaves. Want a tool that queries your internal API? Write it. Want the agent to always run your linter after edits? Write it. Want a sub-agent for code review? Now <em>you</em> orchestrate it, with exactly the semantics you want.</p>
+      <p>The trade is obvious: more upfront work, zero framework rot. When the harness updates, your extensions keep working because they're small, explicit, and yours.</p>
+
+      <h2>Where it sits in the ecosystem</h2>
+      <p>Earendil frames Pi as part of a growing family of open-source harnesses — alongside OpenClaw, OpenCode, and Hermes — and the differences between them are mostly philosophical. Pi's bet is that agent capability should come from the model plus a tight loop, not from harness cleverness that papers over model weaknesses.</p>
+      <p>Adoption is quietly validating the bet. Microsoft's Foundry now supports running Pi as a hosted agent against Foundry models, and the npm package (<code>@earendil-works/pi-coding-agent</code>) keeps shipping releases. The code is at <a href="https://github.com/earendil-works/pi">github.com/earendil-works/pi</a>.</p>
+
+      <h2>Who should use it</h2>
+      <ul>
+        <li>People who have a workflow they've iterated on for years and refuse to migrate it into someone else's abstraction</li>
+        <li>Teams that need agent tooling auditable end-to-end</li>
+        <li>Anyone who reads a config file and thinks "why is there a config file for this?"</li>
+      </ul>
+      <p>If you want opinions included free of charge, use the opinionated harnesses. If you want a loop, a terminal, and a blank check — Pi 1.0 is the most honest tool in the category.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 — built with vim &amp; coffee</span>
+  </footer>
+
+</div>
+
+<script src="../easter-egg.js"></script>
+</body>
+</html>
