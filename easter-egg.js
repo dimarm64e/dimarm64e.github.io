@@ -45,6 +45,10 @@
       clicks = 0;
       clearTimeout(resetTimer);
 
+      // persist unlock state (used by the classified transmission)
+      localStorage.setItem('uwu-unlocked', '1');
+      document.dispatchEvent(new CustomEvent('uwu-unlocked'));
+
       // flip the logo to uwu briefly
       logo.textContent = 'uwu.dev';
       setTimeout(() => { logo.textContent = originalText; }, 1800);

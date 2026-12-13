@@ -20,7 +20,8 @@
 
   <a class="back-link" href="../index.html">&lt;-- cd ..</a>
 
-  <main class="article">
+  <main class="article gated" id="gated-article">
+    <div class="gate-hint" id="gate-hint">this transmission is classified — click the logo 7 times to unlock</div>
     <h1>Gooning with a local LLM: long-form AI stories on your own hardware</h1>
     <div class="article-meta">
       <span>2026-12-07</span>
@@ -74,5 +75,24 @@
 </div>
 
 <script src="../easter-egg.js"></script>
+<script>
+  (function () {
+    const article = document.getElementById('gated-article');
+    const hint = document.getElementById('gate-hint');
+
+    function unlock() {
+      article.classList.remove('gated');
+      hint.remove();
+    }
+
+    // already unlocked in a previous session?
+    if (localStorage.getItem('uwu-unlocked') === '1') {
+      unlock();
+      return;
+    }
+
+    document.addEventListener('uwu-unlocked', unlock);
+  })();
+</script>
 </body>
 </html>
